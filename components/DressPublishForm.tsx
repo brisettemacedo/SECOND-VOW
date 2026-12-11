@@ -110,6 +110,10 @@ export default function DressPublishForm({ initialDress, brands, catalogs, userI
       if (!Number.isInteger(year) || year < 1950 || year > 2100) results.push({ step: 0, key: "year_approx", label: "Año aproximado", message: "Ingresa un año entre 1950 y 2100." });
     }
     if (stepIndex === 0) results.push(missing("talla_etiqueta", "Talla de etiqueta"));
+    if (stepIndex === 0 && dress.altura_persona_cm !== null && dress.altura_persona_cm !== undefined && String(dress.altura_persona_cm).trim() !== "") {
+      const height = Number(dress.altura_persona_cm);
+      if (!Number.isFinite(height) || height < 100 || height > 220) results.push({ step: 0, key: "altura_persona_cm", label: "Altura de quien lo usó", message: "Escribe la altura en centímetros, entre 100 y 220. Ejemplo: 165." });
+    }
     if (stepIndex === 0) {
       results.push(missing("silueta", "Silueta"), missing("escote", "Escote"), missing("espalda", "Espalda"), missing("manga", "Manga"));
     }
@@ -473,7 +477,17 @@ export default function DressPublishForm({ initialDress, brands, catalogs, userI
   function input(name: string, label: string, type = "text") {
     return <div className={`field ${errors[name] ? "field-invalid" : ""}`}>
       <label>{label}{requiredKeys.has(name) && <span className="required-mark"> *</span>}</label>
-      <input type={type} value={dress[name] ?? ""} min={name === "year_approx" ? 1950 : undefined} max={name === "year_approx" ? 2100 : undefined} onChange={(e) => set(name, e.target.value)} aria-invalid={Boolean(errors[name])} aria-required={requiredKeys.has(name)} required={requiredKeys.has(name)} />
+      <input
+        type={type}
+        value={dress[name] ?? ""}
+        min={name === "year_approx" ? 1950 : name === "altura_persona_cm" ? 100 : undefined}
+        max={name === "year_approx" ? 2100 : name === "altura_persona_cm" ? 220 : undefined}
+        step={name === "altura_persona_cm" ? 1 : undefined}
+        onChange={(e) => set(name, e.target.value)}
+        aria-invalid={Boolean(errors[name])}
+        aria-required={requiredKeys.has(name)}
+        required={requiredKeys.has(name)}
+      />
       {errors[name] && <p className="field-error">{errors[name]}</p>}
     </div>;
   }
