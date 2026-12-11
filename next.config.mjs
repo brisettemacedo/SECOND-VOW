@@ -1,12 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    // Los archivos ya se comprimen al subirlos y la ruta estable aplica caché.
-    // Evita los 404 que producía el optimizador con las fotos protegidas.
-    unoptimized: true,
-    // Las rutas de fotos públicas son estables: una miniatura puede reutilizarse
-    // durante el ciclo mensual en vez de volver a descargar el original desde
-    // Supabase varias veces al día.
+    // Genera variantes responsive para no enviar el archivo completo del vestido
+    // a cada tarjeta del catálogo. Las fotos privadas usan URLs firmadas.
     minimumCacheTTL: 60 * 60 * 24 * 30,
     deviceSizes: [320, 480, 640, 750, 828, 1080, 1200, 1600],
     imageSizes: [64, 96, 128, 256, 384],
