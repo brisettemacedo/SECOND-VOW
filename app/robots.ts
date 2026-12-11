@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: ["/", "/vestidos", "/vestidos/", "/como-funciona", "/vender-vestido-de-novia", "/nosotros", "/faq"],
+      allow: ["/", "/vestidos", "/vestidos/", "/api/dress-images/", "/como-funciona", "/vender-vestido-de-novia", "/nosotros", "/faq"],
       disallow: [
         "/admin", "/api", "/auth", "/cuenta", "/favoritos", "/mensajes",
         "/mis-vestidos", "/ofertas", "/pedidos", "/publicar", "/recuperar",

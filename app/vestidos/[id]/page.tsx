@@ -93,6 +93,14 @@ function fmtPrice(v: number | null) {
   return v.toLocaleString("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
 }
 
+function fmtPersonHeight(value: number | string | null) {
+  if (value === null || value === "") return "No especificado";
+  const height = Number(value);
+  if (!Number.isFinite(height) || height <= 0) return "No especificado";
+  if (height < 3) return `${height.toLocaleString("es-MX", { maximumFractionDigits: 2 })} m`;
+  return `${height.toLocaleString("es-MX", { maximumFractionDigits: 0 })} cm`;
+}
+
 export default async function DressDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const supabase = await createClient();
   const { id } = await params;
@@ -268,7 +276,7 @@ export default async function DressDetailPage({ params }: { params: Promise<{ id
                   [dress.busto_cm, dress.cintura_cm, dress.cadera_cm].some(Boolean)
                     ? `${dress.busto_cm ?? "No especificado"} / ${dress.cintura_cm ?? "No especificado"} / ${dress.cadera_cm ?? "No especificado"} cm`
                     : "No especificado"],
-                ["Altura de la persona que lo usó", dress.altura_persona_cm ? `${dress.altura_persona_cm} cm` : "No especificado"],
+                ["Altura de la persona que lo usó", fmtPersonHeight(dress.altura_persona_cm)],
                 ["¿Tuvo ajustes?", dress.tuvo_ajustes ? (dress.ajustes_detalle || "Sí, ver descripción") : "No"],
                 ["Envío", dress.envio_nacional ? "Envío nacional disponible" : "Envío no disponible"],
               ].map(([label, value]) => (
